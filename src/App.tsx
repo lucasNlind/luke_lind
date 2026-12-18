@@ -8,6 +8,7 @@ import Home from "./views/Home";
 import Books from "./views/Books";
 import Music from "./views/Music";
 import Travel from "./views/Travel";
+import { preloadTravelThumbnails } from "./data/travel";
 import HomeLogo from "./components/HomeLogo";
 import CursorSpray from "./components/CursorSpray";
 
@@ -106,6 +107,17 @@ function App() {
       view: View.MUSIC
     }
   ];
+
+  // Load the Travel photos in the background as soon as the site has loaded,
+  // so they're already there when someone opens the Travel page.
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      preloadTravelThumbnails();
+      return;
+    }
+    window.addEventListener('load', preloadTravelThumbnails, { once: true });
+    return () => window.removeEventListener('load', preloadTravelThumbnails);
+  }, []);
 
   useEffect(() => {
     const checkIfScrollable = () => {

@@ -1,6 +1,5 @@
-import { Box, Typography, useTheme } from "@mui/material";
-
-import BookIcon from '../assets/book-icon-black.svg';
+import { Box, Typography } from "@mui/material";
+import { BookText as BookIcon } from "lucide-react";
 
 import Quote from "../components/Quote";
 import { BOOKS } from "../data/books";
@@ -13,29 +12,20 @@ interface BookProps {
 }
 
 const Book = ({ title, author, review, quote }: BookProps) => {
-    const theme = useTheme();
-
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 1rem 0' }}>
-                <img
-                    src={BookIcon}
+                <BookIcon
                     style={{
                         width: '1.4rem',
                         height: '1.4rem',
                         margin: '0 .5rem 0 0',
                         opacity: 0.5,
-                        // The SVG is drawn in black; flip it to white in dark mode
-                        filter: theme.palette.mode === 'dark' ? 'invert(1)' : 'none',
+                        flexShrink: 0,
                     }}
                 />
-                <Typography variant='body1' sx={{ textDecoration: 'underline', m: '0 0.5rem 0 0' }}>
-                    <strong>
-                        {title}
-                    </strong>
-                </Typography>
-                <Typography variant='body1' sx={{ display: { xs: 'none', md: 'block' } }}>
-                    by {author}
+                <Typography variant='body1' sx={{ m: '0 0.5rem 0 0' }}>
+                    <em>{title}</em>, {author}
                 </Typography>
             </Box>
             {review.map((review) => (

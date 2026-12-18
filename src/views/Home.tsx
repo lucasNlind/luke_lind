@@ -1,21 +1,49 @@
-import { Box, Typography } from "@mui/material"
+import { Box, Link, Typography } from "@mui/material"
+import { Mail } from "lucide-react";
 
 import Quote from "../components/Quote";
+
+// Lucide dropped brand logos, so this is drawn inline in the same stroke style as its icons
+// (shapes from Lucide's former "linkedin" icon, ISC license).
+const LinkedInIcon = ({ size }: { size: string }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+    </svg>
+);
+
+const CONTACT_ICON_SIZE = '1.1rem';
+
+const contactLinks = [
+    {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/luke-lind-a7197a1b4/',
+        icon: <LinkedInIcon size={CONTACT_ICON_SIZE} />,
+        external: true,
+    },
+    {
+        label: 'Email',
+        href: 'mailto:lucaslind7@gmail.com',
+        icon: <Mail size={CONTACT_ICON_SIZE} aria-hidden="true" />,
+        external: false,
+    },
+];
 
 const Home = () => {
 
     const quoteRotation = [
         {
-            text: 'Writers are remembered for their best work, politicians for their worst mistakes, and businessmen are almost never remembered',
-            author: 'Nassim Nicholas Taleb'
+            text: 'Writers are remembered for their best work, politicians for their worst mistakes, and businessmen are almost never remembered.',
+            author: 'Nassim Taleb'
         },
         {
             text: 'I suspect they put Socrates to death because there is something terribly unattractive, alienating, and nonhuman in thinking with too much clarity.',
-            author: 'Nassim Nicholas Taleb'
+            author: 'Nassim Taleb'
         },
         {
             text: 'Unless we manipulate our surroundings, we have as little control over what and whom we think about as we do over the muscles of our hearts.',
-            author: 'Nassim Nicholas Taleb'
+            author: 'Nassim Taleb'
         }
     ];
 
@@ -25,27 +53,41 @@ const Home = () => {
                 Hi, I'm Luke - a founder and creative bridging form with function; work with play.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I turned down a postgrad role at McKinsey and founded a software company instead. We bootstrapped profitably to $1M ARR in 18 months, raised venture funding, and grew to over 20 employees. 
-            </Typography>
-            <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                While the company continues to grow, I'm looking for my next challenge. 
+                I turned down a postgrad role at McKinsey and founded a software company instead. We bootstrapped profitably to $1M ARR in 18 months, raised venture funding, and have grown to over 20 employees since. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 In my free time I enjoy reading, writing music, and making fun of consultants.
             </Typography>
             <Quote
-                text='I suspect they put Socrates to death because there is something terribly unattractive, alienating, and nonhuman in thinking with too much clarity.'
-                author='Nassim Nicholas Taleb'
+                text={quoteRotation[1].text}
+                author={quoteRotation[1].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                Entrepreneurship is hard, and can be lonely. Instead of wallowing in my sorrows, I brought together a group of remarkable founders with a friend of mine. 
+                Entrepreneurship is incredibly hard, and it can be difficult to relate to peers. To solve this, my friend and I brought together a group of remarkable Atlanta-based founders, and we host events across the city. 
             </Typography>
-            <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                We host public events for founders across the city, and work on empowering our private, hand-selected cohort with the resources they need to succeed.
+            <Typography variant='body1' sx={{ m: '0 0 0.75rem 0' }}>
+                I'd love to connect with you.
             </Typography>
-            <Typography variant='body1' sx={{ m: '0 0 6rem 0' }}>
-                I&apos;m Atlanta based, but no stranger to the road - I hope our paths cross one day. 
-            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem', m: '1rem 0 1rem 0' }}>
+                {contactLinks.map((link) => (
+                    <Link
+                        key={link.label}
+                        href={link.href}
+                        aria-label={link.label}
+                        title={link.label}
+                        {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                        sx={{
+                            display: 'inline-flex',
+                            color: 'text.primary',
+                            opacity: 0.6,
+                            transition: 'opacity 0.2s ease, color 0.2s ease',
+                            '&:hover, &:focus-visible': { opacity: 1, color: 'primary.main' },
+                        }}
+                    >
+                        {link.icon}
+                    </Link>
+                ))}
+            </Box>
         </Box>
     )
 }

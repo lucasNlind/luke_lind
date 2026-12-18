@@ -1,96 +1,33 @@
-import { Box, ImageList, ImageListItem, ImageListItemBar } from "@mui/material";
+import { useState } from "react";
+import { alpha, Box, Dialog, IconButton, ImageList, ImageListItem, ImageListItemBar, Typography } from "@mui/material";
+import { X } from "lucide-react";
 
-function srcset(image: string, size: number, rows = 1, cols = 1) {
-    return {
-        src: `${image}?w=${size * cols}&h=${size * rows}&fit=crop&auto=format`,
-        srcSet: `${image}?w=${size * cols}&h=${
-        size * rows
-        }&fit=crop&auto=format&dpr=2 2x`,
-    };
-}
+import {
+    TRAVEL_GRID_ROW_HEIGHT,
+    TRAVEL_PHOTOS,
+    TravelPhoto,
+    travelFullSize,
+    travelPreview,
+    travelThumbnail,
+} from "../data/travel";
+
+// Start fetching the full-size photo as soon as someone shows interest (hover or focus),
+// so it's usually ready by the time they click.
+const warmFullSize = (photo: TravelPhoto) => {
+    for (const src of [travelPreview(photo), travelFullSize(photo)]) {
+        const image = new Image();
+        image.src = src;
+    }
+};
 
 const Travel = () => {
+    const [openPhoto, setOpenPhoto] = useState<TravelPhoto | null>(null);
+    const [isFullSizeLoaded, setIsFullSizeLoaded] = useState(false);
 
-    const images = [
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475065/JAMAICA_2_cx3qj4.jpg',
-            title: 'Portland, Jamaica',
-            rows: 3,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475077/SPLIT_CROATIA_2_pebtyn.jpg',
-            title: 'Split, Croatia',
-            rows: 4,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475081/KIRUNA_2_gzrk0x.jpg',
-            title: 'Kiruna, Sweden',
-            rows: 3,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475066/ARE_SWEDEN_iffbcg.png',
-            title: 'Åre, Sweden',
-            rows: 3,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475074/MADRID_SPAIN_3_nuatuy.jpg',
-            title: 'Madrid, Spain',
-            rows: 2,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475070/MADRID_SPAIN_2_geshy6.png',
-            title: 'Madrid, Spain',
-            rows: 2,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475070/MADRID_SPAIN_1_sgsozz.png',
-            title: 'Madrid, Spain',
-            rows: 2,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475078/SPLIT_CROATIA_1_hnag1l.jpg',
-            title: 'Hvar, Croatia',
-            rows: 1,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475068/JAMAICA_1_mtd4xm.jpg',
-            title: 'Portland, Jamaica',
-            rows: 2,
-            cols: 3,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475082/SPLIT_CROATIA_3_pu7uhe.jpg',
-            title: 'Split, Croatia',
-            rows: 2,
-            cols: 1,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475068/KIRUNA_1_q6vzfd.jpg',
-            title: 'Kiruna, Sweden',
-            rows: 2,
-            cols: 4,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475074/BANFF_CANADA_2_ckrkt7.jpg',
-            title: 'Banff, Canada',
-            rows: 3,
-            cols: 2,
-        },
-        {
-            img: 'https://res.cloudinary.com/dtmra6kqg/image/upload/v1739475072/BANFF_CANADA_1_lbizlf.jpg',
-            title: 'Banff, Canada',
-            rows: 3,
-            cols: 2,
-        },
-    ]
+    const open = (photo: TravelPhoto) => {
+        setIsFullSizeLoaded(false);
+        setOpenPhoto(photo);
+    };
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -98,20 +35,37 @@ const Travel = () => {
                 sx={{ width: '100%' }}
                 variant="quilted"
                 cols={4}
-                rowHeight={121}
+                rowHeight={TRAVEL_GRID_ROW_HEIGHT}
                 >
-                {images.map((item) => (
-                    <ImageListItem 
-                        key={item.img} 
-                        cols={item.cols || 1} 
-                        rows={item.rows || 1}
+                {TRAVEL_PHOTOS.map((photo) => (
+                    <ImageListItem
+                        key={photo.path}
+                        cols={photo.cols}
+                        rows={photo.rows}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`View ${photo.title} full screen`}
+                        onClick={() => open(photo)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                open(photo);
+                            }
+                        }}
+                        onMouseEnter={() => warmFullSize(photo)}
+                        onFocus={() => warmFullSize(photo)}
                         sx={{
+                            cursor: 'zoom-in',
                             '& .MuiImageListItemBar-root': {
                                 opacity: 0,
                                 transition: 'opacity 0.3s ease-in-out',
                             },
-                            '&:hover .MuiImageListItemBar-root': {
+                            '&:hover .MuiImageListItemBar-root, &:focus-visible .MuiImageListItemBar-root': {
                                 opacity: 1,
+                            },
+                            '&:focus-visible': {
+                                outline: (theme) => `2px solid ${theme.palette.primary.main}`,
+                                outlineOffset: '2px',
                             },
                             '& .MuiImageListItemBar-title': {
                                 textAlign: 'center',
@@ -120,9 +74,10 @@ const Travel = () => {
                         }}
                     >
                         <img
-                            {...srcset(item.img, 121, item.rows, item.cols)}
-                            alt={item.title}
-                            loading="lazy"
+                            src={travelThumbnail(photo, 1)}
+                            srcSet={`${travelThumbnail(photo, 1)} 1x, ${travelThumbnail(photo, 2)} 2x`}
+                            alt={photo.title}
+                            decoding="async"
                         />
                         <ImageListItemBar
                             sx={{
@@ -132,12 +87,85 @@ const Travel = () => {
                                 alignItems: 'center',
                                 justifyContent: 'center'
                             }}
-                            title={item.title}
+                            title={photo.title}
                             position="bottom"
                         />
                     </ImageListItem>
                 ))}
             </ImageList>
+
+            {/* Full-screen view. Click anywhere, press Esc or use the close button to dismiss. */}
+            <Dialog
+                fullScreen
+                open={!!openPhoto}
+                onClose={() => setOpenPhoto(null)}
+                aria-label={openPhoto?.title}
+                // Sit above the cursor spray layer
+                sx={{ zIndex: 10000 }}
+                // A see-through, blurred version of the page's own background (light or dark), so
+                // opening a photo doesn't flash to black.
+                slotProps={{
+                    paper: {
+                        sx: {
+                            bgcolor: (theme) => alpha(theme.palette.background.default, 0.6),
+                            backgroundImage: 'none',
+                            backdropFilter: 'blur(16px)',
+                            WebkitBackdropFilter: 'blur(16px)',
+                        },
+                    },
+                }}
+            >
+                {openPhoto && (
+                    <Box
+                        onClick={() => setOpenPhoto(null)}
+                        sx={{
+                            position: 'relative',
+                            width: '100%',
+                            height: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '1rem',
+                            p: { xs: '3.5rem 1rem 1.5rem', md: '3.5rem 4rem 2rem' },
+                            cursor: 'zoom-out',
+                        }}
+                    >
+                        <IconButton
+                            aria-label="Close"
+                            onClick={() => setOpenPhoto(null)}
+                            sx={{ position: 'absolute', top: '0.75rem', right: '0.75rem', color: 'text.primary' }}
+                        >
+                            <X />
+                        </IconButton>
+                        <Box sx={{ position: 'relative', flex: 1, minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            {/* A small blurred preview shows right away while the sharp version loads on top */}
+                            {!isFullSizeLoaded && (
+                                <img
+                                    src={travelPreview(openPhoto)}
+                                    alt=""
+                                    style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'blur(8px)', position: 'absolute' }}
+                                />
+                            )}
+                            <img
+                                src={travelFullSize(openPhoto)}
+                                alt={openPhoto.title}
+                                onLoad={() => setIsFullSizeLoaded(true)}
+                                style={{
+                                    maxWidth: '100%',
+                                    maxHeight: '100%',
+                                    objectFit: 'contain',
+                                    opacity: isFullSizeLoaded ? 1 : 0,
+                                    transition: 'opacity 0.3s ease',
+                                }}
+                            />
+                        </Box>
+                        <Typography variant="body1" sx={{ color: 'text.primary' }}>
+                            {openPhoto.title}
+                        </Typography>
+                    </Box>
+                )}
+            </Dialog>
         </Box>
     )
 }

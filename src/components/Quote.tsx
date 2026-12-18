@@ -1,4 +1,4 @@
-import { Box, Divider, Typography, useTheme } from "@mui/material";
+import { Box, Divider, Typography } from "@mui/material";
 
 interface QuoteProps {
     text: string;
@@ -6,8 +6,6 @@ interface QuoteProps {
 }
 
 const Quote: React.FC<QuoteProps> = ({ text, author }) => {
-    const theme = useTheme();
-
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%', m: '0 0 1rem 0' }}>
             <Divider sx={{ m: '0 0 1rem 0' }} />
@@ -24,7 +22,7 @@ const Quote: React.FC<QuoteProps> = ({ text, author }) => {
                 </Typography>
                 <Typography
                     variant='body2'
-                    color={theme.palette.primary.main}
+                    color='primary.main'
                 >
                     <strong>{author}</strong>
                 </Typography>
