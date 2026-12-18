@@ -25,7 +25,10 @@ const Home = () => {
                 Hi, I'm Luke - a founder and creative bridging form with function; work with play.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I said “no” to a six-figure postgraduate role at McKinsey and founded a company instead. Now, I&apos;m helping make the digital real estate market a safer place.
+                I turned down a postgrad role at McKinsey and founded a software company instead. We bootstrapped profitably to $1M ARR in 18 months, raised venture funding, and grew to over 20 employees. 
+            </Typography>
+            <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
+                While the company continues to grow, I'm looking for my next challenge. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 In my free time I enjoy reading, writing music, and making fun of consultants.

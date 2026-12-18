@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 
 import BookIcon from '../assets/book-icon-black.svg';
 
@@ -13,10 +13,22 @@ interface BookProps {
 }
 
 const Book = ({ title, author, review, quote }: BookProps) => {
+    const theme = useTheme();
+
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 1rem 0' }}>
-                <img src={BookIcon} style={{ width: '1.4rem', height: '1.4rem', margin: '0 .5rem 0 0', opacity: 0.5 }} />
+                <img
+                    src={BookIcon}
+                    style={{
+                        width: '1.4rem',
+                        height: '1.4rem',
+                        margin: '0 .5rem 0 0',
+                        opacity: 0.5,
+                        // The SVG is drawn in black; flip it to white in dark mode
+                        filter: theme.palette.mode === 'dark' ? 'invert(1)' : 'none',
+                    }}
+                />
                 <Typography variant='body1' sx={{ textDecoration: 'underline', m: '0 0.5rem 0 0' }}>
                     <strong>
                         {title}
