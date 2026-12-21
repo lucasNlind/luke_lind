@@ -57,14 +57,14 @@ const Home = () => {
                 Hi, I'm Luke - a founder and creative bridging form with function; work with play.
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I turned down a postgrad role at McKinsey & Co. and founded a software company instead. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
+                I turned down a postgrad role at McKinsey and founded a software company instead. We bootstrapped profitably to $1M ARR, raised venture funding, and have grown to over 20 employees since. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 My interests lie primarily at the intersection of design and technology, and in my free time I enjoy reading, writing music, and making fun of consultants.
             </Typography>
             <Quote
-                text={quoteRotation[0].text}
-                author={quoteRotation[0].author}
+                text={quoteRotation[3].text}
+                author={quoteRotation[3].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly hard, and it can get lonely. 
@@ -75,7 +75,8 @@ const Home = () => {
             <Typography variant='body1' sx={{ m: '0 0 0.75rem 0' }}>
                 I'd love to connect with you.
             </Typography>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem', m: '1rem 0 1rem 0' }}>
+            {/* The mobile bottom margin clears the 4rem fade at the bottom of the scroll area */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem', m: { xs: '1rem 0 5.5rem 0', md: '1rem 0 1rem 0' } }}>
                 {contactLinks.map((link) => (
                     <Link
                         key={link.label}

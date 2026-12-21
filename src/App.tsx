@@ -19,7 +19,7 @@ enum View {
   MUSIC = 'MUSIC'
 }
 
-const menuIconStyle = { width: '1.25rem', height: '1.25rem', margin: '0 0.5rem 0 0', flexShrink: 0 };
+const menuIconStyle = { width: '1.25rem', height: '1.25rem', flexShrink: 0 };
 
 // The extra page in the BookOpen icon flips from the right side, across the spine, to the left.
 const pageTurn = keyframes`
@@ -167,22 +167,23 @@ function App() {
       >
 
         {/* MENU ITEMS */}
-        <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: { xs: 0, md: '1.5rem' } }}>
+        <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: { xs: '0.5rem', md: '1rem' } }}>
           {menuItems.map((item) => (
             <Box
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 opacity: view === item.view ? 1 : 0.5,
-                // Button look on hover. The padding is always there so nothing shifts on hover;
-                // gap + padding keeps the same spacing as before (1rem mobile, 3rem desktop),
+                // Button look on hover. The padding is always there so nothing shifts on hover,
                 // and the first item is pulled left so it stays lined up with the content below.
-                padding: { xs: '0.375rem 0.5rem', md: '0.375rem 0.75rem' },
-                margin: '-0.375rem 0',
-                '&:first-of-type': { ml: { xs: '-0.5rem', md: '-0.75rem' } },
+                // On mobile, the selected item gets wider sides to balance the rounded ends.
+                padding: { xs: view === item.view ? '0.5rem 0.75rem' : '0.5rem', md: '0.375rem 0.75rem' },
+                margin: { xs: '-0.5rem 0', md: '-0.375rem 0' },
+                '&:first-of-type': { ml: { xs: view === item.view ? '-0.75rem' : '-0.5rem', md: '-0.75rem' } },
                 borderRadius: '999px',
                 backgroundColor: 'transparent',
-                transition: 'opacity 0.3s ease, background-color 0.2s ease',
+                transition: 'opacity 0.3s ease, background-color 0.3s ease, padding 0.3s ease, margin 0.3s ease',
+                WebkitTapHighlightColor: 'transparent',
                 '& .nav-icon': {
                   transition: 'transform 0.3s ease',
                 },
@@ -231,6 +232,8 @@ function App() {
                   { animation: `${equalizer} ${bar.duration} ease-in-out ${bar.delay} infinite` },
                 ])),
                 '@media (prefers-reduced-motion: reduce)': {
+                  transition: 'none',
+                  '& .nav-label': { transition: 'none' },
                   '& .nav-icon': { transition: 'none' },
                   '&:hover .nav-icon': { transform: 'none' },
                   '&:hover .nav-icon--music path, &:hover .nav-icon--books .book-page, &:hover .nav-icon--library path': { animation: 'none' },
@@ -242,7 +245,27 @@ function App() {
               onMouseLeave={item.view === View.HOME ? () => setIsHomeHovered(false) : undefined}
             >
               {item.icon}
-              <Typography variant='body1' sx={{ display: { xs: 'none', md: 'block' } }}>{item.label}</Typography>
+              {/* On mobile, only the selected item shows its label. Animating the grid column
+                  between 0fr and 1fr slides the label open and closed at its natural width. */}
+              <Box
+                className="nav-label"
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: view === item.view ? '1fr' : '0fr', md: '1fr' },
+                  opacity: { xs: view === item.view ? 1 : 0, md: 1 },
+                  transition: 'grid-template-columns 0.3s ease, opacity 0.3s ease',
+                }}
+              >
+                <Box sx={{ minWidth: 0, overflow: 'hidden' }}>
+                  {/* The mobile line height matches the icon, so every item is the same height */}
+                  <Typography
+                    variant='body1'
+                    sx={{ pl: '0.5rem', lineHeight: { xs: '1.25rem', md: 1.5 }, whiteSpace: 'nowrap' }}
+                  >
+                    {item.label}
+                  </Typography>
+                </Box>
+              </Box>
             </Box>
           ))}  
         </Box>

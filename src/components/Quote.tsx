@@ -24,7 +24,7 @@ const Quote: React.FC<QuoteProps> = ({ text, author }) => {
                     variant='body2'
                     color='primary.main'
                 >
-                    <strong>{author}</strong>
+                    {author}
                 </Typography>
             </Box>
             <Divider sx={{ m: '1rem 0 0 0' }} />

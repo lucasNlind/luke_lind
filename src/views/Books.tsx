@@ -1,8 +1,8 @@
+import { BOOKS } from "../data/books";
+import { Bookmark, StarHalf } from "lucide-react";
 import { Box, Typography } from "@mui/material";
-import { BookText as BookIcon } from "lucide-react";
 
 import Quote from "../components/Quote";
-import { BOOKS } from "../data/books";
 
 interface BookProps {
     title: string;
@@ -15,7 +15,7 @@ const Book = ({ title, author, review, quote }: BookProps) => {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 1rem 0' }}>
-                <BookIcon
+                <Bookmark
                     style={{
                         width: '1.4rem',
                         height: '1.4rem',
@@ -25,7 +25,7 @@ const Book = ({ title, author, review, quote }: BookProps) => {
                     }}
                 />
                 <Typography variant='body1' sx={{ m: '0 0.5rem 0 0' }}>
-                    <em>{title}</em>, {author}
+                    <strong><em>{title}</em></strong>, {author}
                 </Typography>
             </Box>
             {review.map((review) => (
@@ -42,14 +42,14 @@ const Books = () => {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                Books are one of the best ways to learn from the greats, and there&apos;s nothing like starting your Saturday morning with a big cup of coffee and a good book.
+                Books are one of the best ways to learn from the greats, and there&apos;s nothing like starting a slow morning with a fresh cup of coffee and a good book.
             </Typography>
             <Quote
                 text='I believe in the discipline of mastering the best that other people have ever figured out. I don’t believe in just sitting down and trying to dream it all up yourself. Nobody’s that smart.'
                 author='Charlie Munger'
             />
             <Typography variant='body1' sx={{ m: '0 0 2rem 0' }}>
-                I&apos;ve read a lot of books, and I&apos;ve learned a ton. Here are some of my favorites:
+                Below are some of my favorites; books that have made a significant impact on the way I think, work, and live.
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', m: '0 0 4rem 0' }}>
                 {BOOKS.map((book) => (
