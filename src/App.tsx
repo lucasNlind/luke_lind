@@ -153,7 +153,11 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline enableColorScheme />
-      <CursorSpray color={theme.palette.primary.main} excludeRef={mainColumnRef} />
+      <CursorSpray
+        color={theme.palette.text.primary}
+        accentColor={theme.palette.primary.main}
+        excludeRef={mainColumnRef}
+      />
 
       <Box
         ref={mainColumnRef}

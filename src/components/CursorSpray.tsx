@@ -30,6 +30,7 @@ const SETTINGS = {
     fontSizeMax: 17,
     gridSize: 12,         // px; particles snap to a grid like characters on a terminal
     glyphChangeRate: 6,   // times per second a particle swaps to a new character
+    accentChance: 1,    // share of characters drawn in the accent color (0 to 1)
     excludePadding: 24,   // px of clear space kept around the excluded content
 };
 
@@ -45,6 +46,7 @@ interface Particle {
     drag: number;
     size: number;
     glyph: string;
+    isAccent: boolean;
 }
 
 const randomGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
@@ -75,6 +77,8 @@ const isInside = (rect: Rect | null, x: number, y: number) =>
 
 interface CursorSprayProps {
     color: string;
+    /** Randomly used for some of the characters; see SETTINGS.accentChance. */
+    accentColor: string;
     /** Content the characters must never appear over. They only show in the space around it. */
     excludeRef?: RefObject<HTMLElement | null>;
 }
@@ -83,10 +87,10 @@ interface CursorSprayProps {
  * A full-screen layer that sprays terminal characters out from the mouse as it moves.
  * It only runs for mouse pointers and is turned off for people who prefer reduced motion.
  */
-const CursorSpray = ({ color, excludeRef }: CursorSprayProps) => {
+const CursorSpray = ({ color, accentColor, excludeRef }: CursorSprayProps) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const colorRef = useRef(color);
-    colorRef.current = color;
+    const colorsRef = useRef({ color, accentColor });
+    colorsRef.current = { color, accentColor };
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -110,7 +114,7 @@ const CursorSpray = ({ color, excludeRef }: CursorSprayProps) => {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
-        const addParticle = (p: Omit<Particle, 'drag' | 'size' | 'glyph' | 'maxLife'>) => {
+        const addParticle = (p: Omit<Particle, 'drag' | 'size' | 'glyph' | 'isAccent' | 'maxLife'>) => {
             if (particles.length >= SETTINGS.maxParticles) particles.shift();
             particles.push({
                 ...p,
@@ -118,6 +122,7 @@ const CursorSpray = ({ color, excludeRef }: CursorSprayProps) => {
                 drag: SETTINGS.drag + (Math.random() - 0.5) * 2 * SETTINGS.dragSpread,
                 size: randomBetween(SETTINGS.fontSizeMin, SETTINGS.fontSizeMax),
                 glyph: randomGlyph(),
+                isAccent: Math.random() < SETTINGS.accentChance,
             });
         };
 
@@ -188,7 +193,6 @@ const CursorSpray = ({ color, excludeRef }: CursorSprayProps) => {
                 ctx.rect(excluded.left, excluded.top, excluded.right - excluded.left, excluded.bottom - excluded.top);
                 ctx.clip('evenodd');
             }
-            ctx.fillStyle = colorRef.current;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
@@ -208,6 +212,7 @@ const CursorSpray = ({ color, excludeRef }: CursorSprayProps) => {
                 p.y += p.vy * dt;
                 if (Math.random() < SETTINGS.glyphChangeRate * dt) p.glyph = randomGlyph();
 
+                ctx.fillStyle = p.isAccent ? colorsRef.current.accentColor : colorsRef.current.color;
                 ctx.globalAlpha = p.life / p.maxLife;
                 ctx.font = `${Math.round(p.size)}px ${FONT_FAMILY}`;
                 ctx.fillText(p.glyph, Math.round(p.x / grid) * grid, Math.round(p.y / grid) * grid);
