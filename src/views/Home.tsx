@@ -49,6 +49,10 @@ const Home = () => {
             text: 'For life to be really fun, what you fear should line up with what you desire.',
             author: 'Nassim Taleb'
         },
+        {
+            text: 'For the classics, philosophical insight was the product of a life of leisure; for us, a life of leisure can be the product of philosophical insight.',
+            author: 'Nassim Taleb'
+        },
     ];
 
     return (
@@ -63,8 +67,8 @@ const Home = () => {
                 My interests lie primarily at the intersection of design and technology, and in my free time I enjoy reading, writing music, and making fun of consultants.
             </Typography>
             <Quote
-                text={quoteRotation[3].text}
-                author={quoteRotation[3].author}
+                text={quoteRotation[1].text}
+                author={quoteRotation[1].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly hard, and it can get lonely. 
