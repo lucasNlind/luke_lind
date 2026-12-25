@@ -15,6 +15,13 @@ export const BOOKS: Book[] = [
         ]
     },
     {
+        title: 'The Hard Thing About Hard Things',
+        author: 'Ben Horowitz',
+        review: [
+            'Some fantastic wisdom in this book from an incredible entrepreneur. Lots of great stories and hard lessons learned. Super valuable for any entrepreneur.'
+        ],
+    },
+    {
         title: 'Conscious Business',
         author: 'Fred Kofman',
         review: [
@@ -23,22 +30,6 @@ export const BOOKS: Book[] = [
         ],
         quote: 'Living consciously is a state of being mentally active rather than passive. It is the ability to look at the world through fresh eyes. It is intelligence taking joy in its own function.'
     },
-    // {
-    //     title: 'Mastery',
-    //     author: 'Robert Greene',
-    //     review: [
-    //         'Greene is renowned for conveying powerful messages through storytelling. In Mastery, you learn what it truly takes to gain achievement in your field of choice - and there’s no shortcut.',
-    //         'Any master worth mentioning spent at least 7 - 10 years of their life with their head down, honing their craft through apprenticeship. The world will acknowledge you only when you’ve earned it.'
-    //     ],
-    // },
-    // {
-    //     title: 'The Sovereign Individual',
-    //     author: 'James Dale Davidson',
-    //     review: [
-    //         'One of the most forward-thinking books I’ve read, by far. It might even be considered prescient 100 or so years from now.',
-    //         'The authors explain how governments come to power through the monopolization of violence, which is becoming increasingly democratized. The picture they paint of the future is really unlike anything I’ve ever read - well worth the read.'
-    //     ]
-    // },
     {
         title: 'Poor Charlie\'s Almanack',
         author: 'Charlie Munger',
@@ -98,20 +89,33 @@ export const BOOKS: Book[] = [
             'I’ve found myself returning to this book many times, and it’s a great reminder of how you can keep your sanity in the digital age.'
         ],
     },
-    // {
-    //     title: 'Think and Grow Rich',
-    //     author: 'Napoleon Hill',
-    //     review: [
-    //         'Words cannot express how important this book has been to me. I discovered it at the perfect time - just before graduating college and entering the real world.',
-    //         'It shows you that if you truly want something badly enough, you can achieve it. At the bare minimum, it will give you a framework for setting and achieving your goals - which is a must if you want to get anywhere.'
-    //     ],
-    // },
     {
         title: 'The Courage to Be Disliked',
         author: 'Ichiro Kishimi',
         review: [
             'Another book that I find myself turning back to again and again - this one is perfect if you want a better grasp of your emotions and how to manage the expectations of others.',
             'The author argues that the past does not and cannot define you, and that no one has control over the way you deal with emotions but yourself. A simple and powerful message that is well worth the read.'
+        ],
+    },
+    {
+        title: 'The Sweaty Startup',
+        author: 'Nick Huber',
+        review: [
+            'A super practical book for anyone that wants to get into entrepreneurship but doesn’t know where to start. You don’t need a sexy idea to start a company - you just need to be willing to work hard and learn as you go.',
+        ],
+    },
+    {
+        title: 'Never Enough',
+        author: 'Andrew Wilkinson',
+        review: [
+            'This book completely changed the way I think about work and success.',
+        ],
+    },
+    {
+        title: 'Zero To One',
+        author: 'Peter Thiel',
+        review: [
+            'Seminal entrepreneurial wisdom.',
         ],
     },
 ]

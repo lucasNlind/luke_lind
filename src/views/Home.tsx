@@ -34,6 +34,14 @@ const Home = () => {
 
     const quoteRotation = [
         {
+            text: 'We are afraid of losing what we have, whether it is our life or our possessions and property. But this fear evaporates when we understand that our life stories and the history of the world were written by the same hand.',
+            author: 'Paulo Coelho'
+        },
+        {
+            text: 'Living consciously is a state of being mentally active rather than passive. It is the ability to look at the world through fresh eyes. It is intelligence taking joy in its own function.',
+            author: 'Fred Kofman'
+        },
+        {
             text: 'Writers are remembered for their best work, politicians for their worst mistakes, and businessmen are almost never remembered.',
             author: 'Nassim Taleb'
         },
@@ -52,7 +60,7 @@ const Home = () => {
         {
             text: 'For the classics, philosophical insight was the product of a life of leisure; for us, a life of leisure can be the product of philosophical insight.',
             author: 'Nassim Taleb'
-        },
+        }
     ];
 
     return (
@@ -67,8 +75,8 @@ const Home = () => {
                 My interests lie primarily at the intersection of design and technology, and in my free time I enjoy reading, writing music, and making fun of consultants.
             </Typography>
             <Quote
-                text={quoteRotation[1].text}
-                author={quoteRotation[1].author}
+                text={quoteRotation[0].text}
+                author={quoteRotation[0].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly hard, and it can get lonely. 

@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { alpha, Box, Dialog, IconButton, ImageList, ImageListItem, ImageListItemBar, Typography } from "@mui/material";
+import { alpha, Box, Dialog, IconButton, Typography } from "@mui/material";
 import { X } from "lucide-react";
 
 import {
-    TRAVEL_GRID_ROW_HEIGHT,
+    TRAVEL_FIXED_HEIGHT,
     TRAVEL_PHOTOS,
     TravelPhoto,
+    isPortrait,
     travelFullSize,
+    travelImageSources,
     travelPreview,
-    travelThumbnail,
 } from "../data/travel";
 
 // Start fetching the full-size photo as soon as someone shows interest (hover or focus),
@@ -30,69 +31,55 @@ const Travel = () => {
     };
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-            <ImageList
-                sx={{ width: '100%' }}
-                variant="quilted"
-                cols={4}
-                rowHeight={TRAVEL_GRID_ROW_HEIGHT}
-                >
-                {TRAVEL_PHOTOS.map((photo) => (
-                    <ImageListItem
-                        key={photo.path}
-                        cols={photo.cols}
-                        rows={photo.rows}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`View ${photo.title} full screen`}
-                        onClick={() => open(photo)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter' || event.key === ' ') {
-                                event.preventDefault();
-                                open(photo);
-                            }
-                        }}
-                        onMouseEnter={() => warmFullSize(photo)}
-                        onFocus={() => warmFullSize(photo)}
-                        sx={{
-                            cursor: 'zoom-in',
-                            '& .MuiImageListItemBar-root': {
-                                opacity: 0,
-                                transition: 'opacity 0.3s ease-in-out',
-                            },
-                            '&:hover .MuiImageListItemBar-root, &:focus-visible .MuiImageListItemBar-root': {
-                                opacity: 1,
-                            },
-                            '&:focus-visible': {
-                                outline: (theme) => `2px solid ${theme.palette.primary.main}`,
-                                outlineOffset: '2px',
-                            },
-                            '& .MuiImageListItemBar-title': {
-                                textAlign: 'center',
-                                width: '100%'
-                            }
-                        }}
-                    >
-                        <img
-                            src={travelThumbnail(photo, 1)}
-                            srcSet={`${travelThumbnail(photo, 1)} 1x, ${travelThumbnail(photo, 2)} 2x`}
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', pb: '2rem' }}>
+            {TRAVEL_PHOTOS.map((photo) => {
+                const aspectRatio = photo.width / photo.height;
+                return (
+                    <Box component="figure" key={photo.path} sx={{ m: 0 }}>
+                        <Box
+                            component="img"
+                            {...travelImageSources(photo)}
                             alt={photo.title}
                             decoding="async"
-                        />
-                        <ImageListItemBar
-                            sx={{
-                                background: 'rgba(0, 0, 0, 0.5)',
-                                height: '100%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`View ${photo.title} full screen`}
+                            onClick={() => open(photo)}
+                            onKeyDown={(event: React.KeyboardEvent) => {
+                                if (event.key === 'Enter' || event.key === ' ') {
+                                    event.preventDefault();
+                                    open(photo);
+                                }
                             }}
-                            title={photo.title}
-                            position="bottom"
+                            onMouseEnter={() => warmFullSize(photo)}
+                            onFocus={() => warmFullSize(photo)}
+                            sx={{
+                                display: 'block',
+                                // Reserve the photo's exact shape before it loads, so nothing jumps.
+                                aspectRatio: `${aspectRatio}`,
+                                height: 'auto',
+                                width: '100%',
+                                // Every photo spans the full column width. Portrait photos show at
+                                // their full height. Square and landscape photos are capped at a fixed
+                                // height and cropped to fill it, centered; very wide ones that are
+                                // already shorter than the cap show uncropped.
+                                maxHeight: isPortrait(photo) ? 'none' : TRAVEL_FIXED_HEIGHT,
+                                objectFit: 'cover',
+                                objectPosition: 'center',
+                                borderRadius: '4px',
+                                cursor: 'zoom-in',
+                                '&:focus-visible': {
+                                    outline: (theme) => `2px solid ${theme.palette.primary.main}`,
+                                    outlineOffset: '2px',
+                                },
+                            }}
                         />
-                    </ImageListItem>
-                ))}
-            </ImageList>
+                        <Typography component="figcaption" variant="body2" color="text.secondary" sx={{ mt: '0.5rem', fontSize: '0.875rem' }}>
+                            {photo.title}
+                        </Typography>
+                    </Box>
+                );
+            })}
 
             {/* Full-screen view. Click anywhere, press Esc or use the close button to dismiss. */}
             <Dialog

@@ -8,7 +8,7 @@ import Home from "./views/Home";
 import Books from "./views/Books";
 import Music from "./views/Music";
 import Travel from "./views/Travel";
-import { preloadTravelThumbnails } from "./data/travel";
+import { preloadTravelPhotos } from "./data/travel";
 import HomeLogo from "./components/HomeLogo";
 import CursorSpray from "./components/CursorSpray";
 
@@ -108,15 +108,42 @@ function App() {
     }
   ];
 
+  // Scroll the content area with the mouse wheel or trackpad from anywhere on the page, not
+  // only while the cursor is over it. Wheel events outside the content are passed on to it;
+  // once it can't scroll any further that way, the page scrolls as normal.
+  useEffect(() => {
+    const handleWheel = (event: WheelEvent) => {
+      const content = contentRef.current;
+      const target = event.target as Element | null;
+      if (!content || event.ctrlKey) return; // ctrlKey is a pinch-to-zoom gesture
+      if (target?.closest?.('.MuiModal-root')) return; // e.g. the full-screen photo view
+      if (content.contains(target)) return; // already scrolls natively
+
+      const lineHeight = 16;
+      const deltaY = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * lineHeight
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? event.deltaY * content.clientHeight
+        : event.deltaY;
+      const maxScroll = content.scrollHeight - content.clientHeight;
+      const canScroll = deltaY < 0 ? content.scrollTop > 0 : content.scrollTop < maxScroll - 1;
+      if (!deltaY || !canScroll) return;
+
+      event.preventDefault();
+      content.scrollTop += deltaY;
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, []);
+
   // Load the Travel photos in the background as soon as the site has loaded,
   // so they're already there when someone opens the Travel page.
   useEffect(() => {
     if (document.readyState === 'complete') {
-      preloadTravelThumbnails();
+      preloadTravelPhotos();
       return;
     }
-    window.addEventListener('load', preloadTravelThumbnails, { once: true });
-    return () => window.removeEventListener('load', preloadTravelThumbnails);
+    window.addEventListener('load', preloadTravelPhotos, { once: true });
+    return () => window.removeEventListener('load', preloadTravelPhotos);
   }, []);
 
   useEffect(() => {
@@ -166,10 +193,9 @@ function App() {
           display: 'flex', 
           flexDirection: 'column', 
           width: { xs: '90%', md: '35%' },
-          margin: { xs: '2rem auto 0 auto', md: '8rem auto 0 auto' },
+          margin: { xs: '2rem auto 0 auto', md: '6rem auto 0 auto' },
         }}
       >
-
         {/* MENU ITEMS */}
         <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: { xs: '0.5rem', md: '1rem' } }}>
           {menuItems.map((item) => (
@@ -277,14 +303,14 @@ function App() {
         {/* TITLE */}
         <Box sx={{ display: 'flex', flexDirection: 'column', m: { xs: '4rem 0 0 0', md: '6rem 0 0 0' } }}>
           <Box sx={{ display: 'inline-flex', alignItems: 'center', m: '0 0 2rem 0' }}>
-              <HomeLogo glitching={false} style={{ width: '2rem', height: '2rem', margin: '0 1.5rem 0 0' }} />
+              <HomeLogo glitching={false} style={{ width: '2rem', height: '2rem', margin: '0 1.25rem 0 0' }} />
               <Typography variant='h4'>{menuItems.find(item => item.view === view)?.label}</Typography>
           </Box>
           <Box sx={{ position: 'relative' }}>
             <Box
               ref={contentRef}
               sx={{ 
-                maxHeight: { xs: '75vh', md: '60vh' },
+                maxHeight: { xs: '75vh', md: '65vh' },
                 overflowY: 'auto',
                 '&::-webkit-scrollbar': {
                 display: 'none'
