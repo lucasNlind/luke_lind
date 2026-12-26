@@ -4,17 +4,15 @@ export interface TravelPhoto {
     /** The Cloudinary account (cloud name) the photo is stored in. Defaults to DEFAULT_CLOUD. */
     cloud?: string;
     title: string;
-    /** The original's size in px, used to reserve space before it loads and to tell portrait from landscape. */
-    width: number;
-    height: number;
+    /** How many grid rows and columns (out of 4) the photo's tile spans. */
+    rows: number;
+    cols: number;
 }
 
 const DEFAULT_CLOUD = 'dtmra6kqg';
 
-/** Square and landscape photos are cropped to at most this tall. Portrait photos use their full height. */
-export const TRAVEL_FIXED_HEIGHT = '25rem';
-
-export const isPortrait = (photo: TravelPhoto) => photo.height > photo.width;
+/** Height of one grid row in px. Grid columns are about the same width. */
+export const TRAVEL_GRID_ROW_HEIGHT = 121;
 
 /**
  * Builds a Cloudinary URL with transformations. Cloudinary ignores query-string parameters like
@@ -28,16 +26,12 @@ const cloudinaryUrl = (photo: TravelPhoto, transformation: string) =>
 /** The whole photo, uncropped, scaled down to at most `width` px wide. */
 const resized = (photo: TravelPhoto, width: number) => cloudinaryUrl(photo, `c_limit,w_${width}`);
 
-// Widths offered to the browser; it picks the smallest one that's sharp on the visitor's screen.
-const WIDTHS = [480, 800, 1200, 1600];
-
-/** Props for showing a photo in the page column (src, srcSet, sizes). */
-export const travelImageSources = (photo: TravelPhoto) => ({
-    src: resized(photo, 800),
-    srcSet: WIDTHS.map((w) => `${resized(photo, w)} ${w}w`).join(', '),
-    // The column is 90% of the screen on mobile and 35% from the md breakpoint (900px) up.
-    sizes: '(min-width: 900px) 35vw, 90vw',
-});
+/** A grid tile, cropped to the tile's shape around the most interesting part of the photo. */
+export const travelThumbnail = (photo: TravelPhoto, dpr: 1 | 2) => {
+    const width = TRAVEL_GRID_ROW_HEIGHT * photo.cols * dpr;
+    const height = TRAVEL_GRID_ROW_HEIGHT * photo.rows * dpr;
+    return cloudinaryUrl(photo, `c_fill,g_auto,w_${width},h_${height}`);
+};
 
 /** A small preview shown blurred while the full-size photo loads. */
 export const travelPreview = (photo: TravelPhoto) => resized(photo, 480);
@@ -46,39 +40,38 @@ export const travelPreview = (photo: TravelPhoto) => resized(photo, 480);
 export const travelFullSize = (photo: TravelPhoto) => resized(photo, 2400);
 
 export const TRAVEL_PHOTOS: TravelPhoto[] = [
-    { path: 'v1739475068/KIRUNA_1_q6vzfd.jpg', title: 'Kiruna, Sweden', width: 4272, height: 1054 },
-    { path: 'v1739475065/JAMAICA_2_cx3qj4.jpg', title: 'Portland, Jamaica', width: 1440, height: 1440 },
-    { path: 'v1739475077/SPLIT_CROATIA_2_pebtyn.jpg', title: 'Split, Croatia', width: 2491, height: 3737 },
-    { path: 'v1739475081/KIRUNA_2_gzrk0x.jpg', title: 'Kiruna, Sweden', width: 2848, height: 4272 },
-    { path: 'v1739475074/MADRID_SPAIN_3_nuatuy.jpg', title: 'Madrid, Spain', width: 1515, height: 1515 },
-    { path: 'v1739475078/SPLIT_CROATIA_1_hnag1l.jpg', title: 'Hvar, Croatia', width: 4129, height: 2752 },
-    { path: 'v1739475068/JAMAICA_1_mtd4xm.jpg', title: 'Portland, Jamaica', width: 1408, height: 1408 },
-    { path: 'v1739475082/SPLIT_CROATIA_3_pu7uhe.jpg', title: 'Split, Croatia', width: 4272, height: 2848 },
-    { path: 'v1739475074/BANFF_CANADA_2_ckrkt7.jpg', title: 'Banff, Canada', width: 4077, height: 2718 },
-    { path: 'v1739475072/BANFF_CANADA_1_lbizlf.jpg', title: 'Banff, Canada', width: 4272, height: 2848 },
-    { cloud: 'sqxgoivs', path: 'v1798232658/IMG_9715.jpg', title: 'Banff, Canada', width: 2805, height: 4208 },
-    { cloud: 'sqxgoivs', path: 'v1798232657/IMG_7574.jpg', title: 'Madrid, Spain', width: 4272, height: 2848 },
-    { cloud: 'sqxgoivs', path: 'v1798232657/IMG_7559.jpg', title: 'Madrid, Spain', width: 4132, height: 2754 },
-    { cloud: 'sqxgoivs', path: 'v1798232656/IMG_3750.jpg', title: 'Kyoto, Japan', width: 4272, height: 2848 },
-    { cloud: 'sqxgoivs', path: 'v1798232648/IMG_3607.jpg', title: 'Mallorca, Spain', width: 2848, height: 4272 },
+    { path: 'v1739475065/JAMAICA_2_cx3qj4.jpg', title: 'Portland, Jamaica', rows: 3, cols: 2 },
+    { path: 'v1739475077/SPLIT_CROATIA_2_pebtyn.jpg', title: 'Split, Croatia', rows: 4, cols: 2 },
+    { path: 'v1739475081/KIRUNA_2_gzrk0x.jpg', title: 'Kiruna, Sweden', rows: 4, cols: 2 },
+    { cloud: 'sqxgoivs', path: 'v1798294211/kyoto.png', title: 'Kyoto, Japan', rows: 2, cols: 2 },
+    { path: 'v1739475082/SPLIT_CROATIA_3_pu7uhe.jpg', title: 'Split, Croatia', rows: 2, cols: 2 },
+    { cloud: 'sqxgoivs', path: 'v1798232658/IMG_9715.jpg', title: 'Banff, Canada', rows: 3, cols: 2 },
+    { cloud: 'sqxgoivs', path: 'v1798232657/IMG_7574.jpg', title: 'Madrid, Spain', rows: 2, cols: 2 },
+    { path: 'v1739475074/BANFF_CANADA_2_ckrkt7.jpg', title: 'Banff, Canada', rows: 3, cols: 4 },
+    { path: 'v1739475068/KIRUNA_1_q6vzfd.jpg', title: 'Kiruna, Sweden', rows: 1, cols: 4 },
+    { path: 'v1739475078/SPLIT_CROATIA_1_hnag1l.jpg', title: 'Hvar, Croatia', rows: 3, cols: 4 },
+    { cloud: 'sqxgoivs', path: 'v1798232648/IMG_3607.jpg', title: 'Mallorca, Spain', rows: 2, cols: 1 },
+    { path: 'v1739475072/BANFF_CANADA_1_lbizlf.jpg', title: 'Banff, Canada', rows: 2, cols: 3 },
+    { cloud: 'sqxgoivs', path: 'v1798232657/IMG_7559.jpg', title: 'Madrid, Spain', rows: 3, cols: 4 },
+    // { path: 'v1739475074/MADRID_SPAIN_3_nuatuy.jpg', title: 'Madrid, Spain', rows: 2, cols: 2 },
+    // { path: 'v1739475068/JAMAICA_1_mtd4xm.jpg', title: 'Portland, Jamaica', rows: 2, cols: 2 },
+    // { path: 'v1739475070/MADRID_SPAIN_1_sgsozz.png', title: 'Madrid, Spain', rows: 2, cols: 2 },
+    
 ];
 
 let preloaded = false;
 
 /**
- * Starts downloading the photos in the background, so the Travel page shows them instantly.
- * Called once when the site loads. Uses the same srcset/sizes as the page, so the browser
- * fetches exactly the file it will show.
+ * Starts downloading the grid thumbnails in the background, so the Travel page shows them
+ * instantly. Called once when the site loads; only fetches the resolution this screen needs.
  */
 export const preloadTravelPhotos = () => {
     if (preloaded) return;
     preloaded = true;
+    const dpr = window.devicePixelRatio > 1 ? 2 : 1;
     for (const photo of TRAVEL_PHOTOS) {
-        const { src, srcSet, sizes } = travelImageSources(photo);
         const image = new Image();
         image.decoding = 'async';
-        image.sizes = sizes;
-        image.srcset = srcSet;
-        image.src = src;
+        image.src = travelThumbnail(photo, dpr);
     }
 };

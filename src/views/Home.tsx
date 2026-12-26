@@ -79,7 +79,7 @@ const Home = () => {
                 author={quoteRotation[0].author}
             />
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
-                I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly hard, and it can get lonely. 
+                I believe one of the most important aspects of the entrepreneurial journey is community. Starting and growing a company is incredibly difficult, and it can get lonely. 
             </Typography>
             <Typography variant='body1' sx={{ m: '0 0 1rem 0' }}>
                 We started the Atlanta Founder Residency to foster community and support founders. We invest heavily in our cohort, and host events across the city for other founders, investors, and operators.

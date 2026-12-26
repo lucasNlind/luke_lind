@@ -7,6 +7,15 @@ interface Book {
 
 export const BOOKS: Book[] = [
     {
+        title: 'Conscious Business',
+        author: 'Fred Kofman',
+        review: [
+            'As an engineer by trade, I’ve had to work hard to develop my social and emotional intelligence - especially as I’ve stepped into leadership roles.',
+            'Kofman opens your eyes to the benefits of fostering both humility and empathy in an organization, which can only be achieved by living consciously.'
+        ],
+        quote: 'Living consciously is a state of being mentally active rather than passive. It is the ability to look at the world through fresh eyes. It is intelligence taking joy in its own function.'
+    },
+    {
         title: 'Skin In The Game',
         author: 'Nassim Nicholas Taleb',
         review: [
@@ -18,18 +27,11 @@ export const BOOKS: Book[] = [
         title: 'The Hard Thing About Hard Things',
         author: 'Ben Horowitz',
         review: [
-            'Some fantastic wisdom in this book from an incredible entrepreneur. Lots of great stories and hard lessons learned. Super valuable for any entrepreneur.'
+            'There are so many unknowns when you’re starting a company, and yet the buck always stops with you. Every day, you’re faced with decision after decision that you feel impossibly equipped to make.',
+            'Ben shares some incredibly practical and relevant advice for founders at any stage through his own experiences in entrepreneurship. A must read for any founder.'
         ],
     },
-    {
-        title: 'Conscious Business',
-        author: 'Fred Kofman',
-        review: [
-            'I’m an engineer by trade, so I’ve had to work hard to develop my social and emotional intelligence - especially as I step into leadership roles.',
-            'Kofman opens your eyes to the benefits of humility and empathy in a organization, which can only be achieved by living consciously.'
-        ],
-        quote: 'Living consciously is a state of being mentally active rather than passive. It is the ability to look at the world through fresh eyes. It is intelligence taking joy in its own function.'
-    },
+    
     {
         title: 'Poor Charlie\'s Almanack',
         author: 'Charlie Munger',
@@ -45,7 +47,6 @@ export const BOOKS: Book[] = [
             'If you’re on the cusp of discovering your true self and life’s purpose, this book will hit home like no other. The story is so simple, but the messages you’ll find inside are profound.',
             'It’s a quick read, and I think it came to me at the perfect time. It left me incredibly inspired, and I think it will leave you the same.'
         ],
-        quote: 'We are afraid of losing what we have, whether it is our life or our possessions and property. But this fear evaporates when we understand that our life stories and the history of the world were written by the same hand.'
     },
     {
         title: 'The Emperor of All Maladies',
@@ -63,6 +64,13 @@ export const BOOKS: Book[] = [
             'The way he ties his concepts to the world at large and everyday life is really interesting, and I think it’s a must-read for anyone looking to understand the world just a little bit better.'
         ],
         quote: 'And, as expected, via negative is part of classical wisdom...keeping one’s distance from an ignorant person is equivalent to keeping company with a wise man.'
+    },
+    {
+        title: 'Zero To One',
+        author: 'Peter Thiel',
+        review: [
+            'Seminal entrepreneurial wisdom from Thiel.',
+        ],
     },
     {
         title: 'Annhilation',
@@ -102,20 +110,16 @@ export const BOOKS: Book[] = [
         author: 'Nick Huber',
         review: [
             'A super practical book for anyone that wants to get into entrepreneurship but doesn’t know where to start. You don’t need a sexy idea to start a company - you just need to be willing to work hard and learn as you go.',
+            'There is so much opportunity on the other side of being willing to slog through adversity on a long enough time horizon.',
+            'More specifically, Nick encourages you to look at outdated industries where, while competition may be fierce, the barriers are low (i.e. roofing, self storage). All you have to do is out-execute the competition.',
         ],
     },
     {
         title: 'Never Enough',
         author: 'Andrew Wilkinson',
         review: [
-            'This book completely changed the way I think about work and success.',
-        ],
-    },
-    {
-        title: 'Zero To One',
-        author: 'Peter Thiel',
-        review: [
-            'Seminal entrepreneurial wisdom.',
+            'Andrew shares his own journey through entrepreneurship and, by all accounts, he made it to the very top - only to realize how vacuous the pursuit of money and success really is.',
+            'The book is a powerful reminder that conventional success is not the end goal, and that there is WAY more to life than just chasing after money. This book significantly changed my motives for entrepreneurship.'
         ],
     },
 ]

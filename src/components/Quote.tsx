@@ -23,6 +23,7 @@ const Quote: React.FC<QuoteProps> = ({ text, author }) => {
                 <Typography
                     variant='body2'
                     color='primary.main'
+                    sx={{ fontWeight: 600 }}
                 >
                     {author}
                 </Typography>
